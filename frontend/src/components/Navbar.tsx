@@ -16,42 +16,44 @@ const Navbar = ({ activeFeature, onFeatureChange }: NavbarProps) => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-secondary/80 backdrop-blur-md">
-      <div className="container h-16 flex items-center justify-between">
+    <nav style={{ 
+      position: 'sticky', 
+      top: 0, 
+      left: 0, 
+      width: '100%', 
+      zIndex: 1000, 
+      background: 'var(--bg-color)',
+      padding: '0.75rem 0',
+      boxShadow: '0 2px 10px rgba(0,0,0,0.03)'
+    }}>
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'between', padding: '0 2rem' }}>
         <div 
-          className="flex items-center gap-2 cursor-pointer group"
+          style={{ display: 'flex', alignItems: 'center', gap: '1rem', cursor: 'pointer' }}
           onClick={() => onFeatureChange('home')}
         >
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-black font-black transition-transform group-hover:rotate-12">
+          <div className="button-3d" style={{ width: '40px', height: '40px', borderRadius: '12px', color: 'var(--primary-accent)', fontWeight: 900 }}>
             S
           </div>
-          <span className="font-bold text-lg tracking-tight">SpringAI</span>
+          <span style={{ fontWeight: 800, fontSize: '1.25rem', color: '#1a1a1a' }}>SpringAI</span>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, justifyContent: 'center' }}>
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => onFeatureChange(item.id as Feature)}
-              className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2
-                ${activeFeature === item.id ? 'text-white' : 'text-muted hover:text-white hover:bg-white/5'}`}
+              className={activeFeature === item.id ? 'nav-link active' : 'nav-link'}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
             >
-              {activeFeature === item.id && (
-                <motion.div
-                  layoutId="active-nav"
-                  className="absolute inset-0 bg-white/10 rounded-full"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                />
-              )}
               {item.icon}
               <span className="hidden sm:block">{item.label}</span>
             </button>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
-          <button className="px-5 py-2 text-sm font-bold bg-white text-black rounded-full hover:scale-105 transition-transform">
-            Try Pro
+        <div className="hidden md:flex">
+          <button className="button-3d primary" style={{ padding: '0.6rem 1.2rem', fontSize: '0.9rem' }}>
+            Go Premium
           </button>
         </div>
       </div>
@@ -60,3 +62,4 @@ const Navbar = ({ activeFeature, onFeatureChange }: NavbarProps) => {
 };
 
 export default Navbar;
+

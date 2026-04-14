@@ -15,100 +15,90 @@ function App() {
     {
       id: 'chat',
       title: 'Neural Chat',
-      desc: 'Connect with our advanced language model for intelligent conversations and creative writing.',
-      icon: <MessageSquare className="text-accent-blue" size={32} />,
-      gradient: 'from-blue-500/20 to-indigo-500/20'
+      desc: 'Simple, intelligent conversations with our advanced AI core.',
+      icon: <MessageSquare size={32} />,
     },
     {
       id: 'image',
       title: 'Vision Studio',
-      desc: 'Transform your wildest imaginations into stunning visual art with our high-fidelity generator.',
-      icon: <ImageIcon className="text-accent-purple" size={32} />,
-      gradient: 'from-purple-500/20 to-pink-500/20'
+      desc: 'Create beautiful artwork with a classic, intuitive workspace.',
+      icon: <ImageIcon size={32} />,
     },
     {
       id: 'recipe',
       title: 'Culinary AI',
-      desc: 'Unlock infinite gastronomic possibilities with smart recipe generation tailored to your taste.',
-      icon: <ChefHat className="text-accent-pink" size={32} />,
-      gradient: 'from-pink-500/20 to-orange-500/20'
+      desc: 'Discover tailored recipes with the touch of a button.',
+      icon: <ChefHat size={32} />,
     }
   ];
 
   const renderContent = () => {
     if (activeFeature === 'home') {
       return (
-        <div className="w-full space-y-20">
-          <section className="text-center py-20 relative">
+        <div className="fade-in">
+          <section className="text-center py-12">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 pointer-events-none"
+              transition={{ duration: 0.6 }}
             >
-              <div className="bg-blur-blob bg-accent-blue top-0 left-1/4 animate-float" />
-              <div className="bg-blur-blob bg-accent-purple bottom-0 right-1/4 animate-float [animation-delay:2s]" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8">
-                <Sparkles size={16} className="text-accent-blue" />
-                <span className="text-xs font-bold uppercase tracking-widest">Next Generation intelligence</span>
+              <div className="flex justify-center mb-6">
+                 <div className="button-3d" style={{ borderRadius: '50px', padding: '0.5rem 1.5rem' }}>
+                    <Sparkles size={16} className="primary" style={{ marginRight: '8px' }} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase' }}>Classic AI Experience</span>
+                 </div>
               </div>
-              <h1 className="text-7xl md:text-9xl font-black mb-8 tracking-tighter leading-none">
-                <span className="gradient-text">INTELLIGENCE</span><br />
-                <span className="gradient-accent">REIMAGINED</span>
+              <h1 style={{ fontSize: '4rem', marginBottom: '1.5rem', color: '#2d3436' }}>
+                Simple & <span style={{ color: 'var(--primary-accent)' }}>Powerful</span>
               </h1>
-              <p className="text-muted text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed mb-12">
-                The ultimate AI playground powered by Spring Boot. Experience the convergence of speed, 
-                elegance, and raw computational power.
+              <p style={{ fontSize: '1.25rem', maxWidth: '700px', margin: '0 auto 3rem auto', color: 'var(--text-muted)' }}>
+                Experience a refined AI interface designed for clarity and ease of use. 
+                Focus on your creativity while we handle the complexity.
               </p>
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex justify-center gap-6">
                 <button 
                   onClick={() => setActiveFeature('chat')}
-                  className="px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform flex items-center gap-2"
+                  className="button-3d primary"
+                  style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem' }}
                 >
-                  Get Started <ArrowRight size={20} />
+                  Start Exploring <ArrowRight size={20} />
                 </button>
-                <button className="px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-colors">
-                  View Source
+                <button className="button-3d" style={{ padding: '1.2rem 2.5rem', fontSize: '1.1rem' }}>
+                  Learn More
                 </button>
               </div>
             </motion.div>
           </section>
 
-          <section className="grid md:grid-cols-3 gap-6">
+          <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2.5rem', marginTop: '4rem' }}>
             {features.map((f, i) => (
               <motion.div
                 key={f.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + i * 0.1 }}
+                transition={{ delay: 0.1 * i }}
                 onClick={() => setActiveFeature(f.id as Feature)}
-                className="premium-card p-8 rounded-3xl cursor-pointer group"
+                className="card-3d"
+                style={{ cursor: 'pointer', textAlign: 'center' }}
               >
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${f.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                <div className="button-3d" style={{ width: '80px', height: '80px', borderRadius: '20px', margin: '0 auto 1.5rem auto' }}>
                   {f.icon}
                 </div>
-                <h3 className="text-2xl font-bold mb-4">{f.title}</h3>
-                <p className="text-muted leading-relaxed mb-6">{f.desc}</p>
-                <div className="flex items-center gap-2 text-accent-blue font-bold group-hover:gap-4 transition-all">
-                  Explore Now <ArrowRight size={18} />
-                </div>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>{f.title}</h3>
+                <p style={{ marginBottom: '1.5rem' }}>{f.desc}</p>
+                <span className="primary" style={{ fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                  Launch App <ArrowRight size={16} />
+                </span>
               </motion.div>
             ))}
           </section>
 
-          <section className="py-20 border-y border-white/5">
-             <div className="flex flex-wrap justify-around gap-12 opacity-50 grayscale hover:grayscale-0 transition-all">
-                <div className="flex items-center gap-3"><Zap size={24} /> <span className="text-xl font-bold">Ultra Fast</span></div>
-                <div className="flex items-center gap-3"><Shield size={24} /> <span className="text-xl font-bold">Secure AI</span></div>
-                <div className="flex items-center gap-3"><Globe size={24} /> <span className="text-xl font-bold">Cloud Sync</span></div>
-                <div className="flex items-center gap-3"><Cpu size={24} /> <span className="text-xl font-bold">Spring Core</span></div>
+          <section style={{ marginTop: '6rem', padding: '3rem', borderRadius: '30px', boxShadow: 'var(--shadow-inner)' }}>
+             <div className="flex flex-wrap justify-around gap-8" style={{ opacity: 0.7 }}>
+                <div className="flex items-center gap-2"><Zap size={20} /> <span style={{ fontWeight: 600 }}>Fast</span></div>
+                <div className="flex items-center gap-2"><Shield size={20} /> <span style={{ fontWeight: 600 }}>Secure</span></div>
+                <div className="flex items-center gap-2"><Globe size={20} /> <span style={{ fontWeight: 600 }}>Global</span></div>
+                <div className="flex items-center gap-2"><Cpu size={20} /> <span style={{ fontWeight: 600 }}>Smart</span></div>
              </div>
           </section>
         </div>
@@ -124,49 +114,47 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-secondary">
-      <div className="noise" />
-      
+    <div className="min-h-screen flex flex-col">
       <Navbar activeFeature={activeFeature} onFeatureChange={setActiveFeature} />
 
-      <main className="flex-1 container py-20">
+      <main className="flex-1 container">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFeature}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.4 }}
           >
             {renderContent()}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <footer className="py-12 border-t border-white/5 mt-auto">
+      <footer style={{ marginTop: 'auto', padding: '4rem 0', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
         <div className="container flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-accent-blue flex items-center justify-center text-white font-black text-xl">S</div>
+            <div className="button-3d" style={{ width: '50px', height: '50px', borderRadius: '15px', color: 'var(--primary-accent)', fontSize: '1.5rem' }}>S</div>
             <div>
-              <p className="font-bold leading-none">SpringAI</p>
-              <p className="text-xs text-muted">Intelligent Platform</p>
+              <p style={{ fontWeight: 800, fontSize: '1.1rem' }}>SpringAI</p>
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Classic Intelligence</p>
             </div>
           </div>
           
-          <div className="flex gap-8 text-sm font-medium text-muted">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
+          <div className="flex gap-8" style={{ fontSize: '0.9rem', fontWeight: 500 }}>
+            <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Privacy Policy</a>
+            <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Terms of Service</a>
+            <a href="#" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Contact Us</a>
           </div>
 
           <div className="flex items-center gap-4">
-             <a href="https://github.com" className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+             <a href="https://github.com" className="button-3d" style={{ padding: '0.8rem', borderRadius: '50%' }}>
                 <Github size={20} />
              </a>
           </div>
         </div>
-        <div className="container mt-12 text-center text-xs text-muted/30">
-          &copy; 2026 DemoSpringAI. Crafted for excellence.
+        <div className="text-center mt-12" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', opacity: 0.5 }}>
+          &copy; 2026 DemoSpringAI. Designed for simplicity.
         </div>
       </footer>
     </div>

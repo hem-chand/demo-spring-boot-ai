@@ -32,7 +32,7 @@ const ImageGenerator = () => {
       });
     } catch (err) {
       console.error('Error:', err);
-      setError('Neural network timeout. Please refine your prompt.');
+      setError('Unable to generate image. Please try a different prompt.');
     } finally {
       setIsLoading(false);
     }
@@ -45,132 +45,124 @@ const ImageGenerator = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-12">
-      <div className="grid md:grid-cols-5 gap-8">
-        {/* Input Sidebar */}
-        <div className="md:col-span-2 space-y-6">
-           <div className="premium-card p-8 rounded-3xl space-y-6">
-              <div className="flex items-center gap-3 mb-2">
-                 <div className="w-10 h-10 rounded-xl bg-accent-purple/20 flex items-center justify-center text-accent-purple">
-                    <Sparkles size={20} />
-                 </div>
-                 <h2 className="text-2xl font-bold">Studio</h2>
-              </div>
-              
-              <form onSubmit={handleGenerate} className="space-y-6">
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-muted">Creative Context</label>
-                  <textarea
-                    value={prompt}
-                    onChange={(e) => setPrompt(e.target.value)}
-                    placeholder="Cyberpunk forest at night, bioluminescent plants, volumetric lighting, 8k..."
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl p-5 min-h-[180px] focus:outline-none focus:border-accent-purple/50 transition-all resize-none font-medium placeholder:text-muted/20"
-                    disabled={isLoading}
-                  />
-                </div>
+    <div className="fade-in" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '3rem' }}>
+        {/* Input area */}
+        <div className="card-3d" style={{ padding: '2rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
+            <div className="button-3d" style={{ width: '50px', height: '50px', borderRadius: '15px' }}>
+              <ImageIcon size={24} className="primary" />
+            </div>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Vision Studio</h2>
+          </div>
+          
+          <form onSubmit={handleGenerate} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.75rem', display: 'block' }}>Describe your vision</label>
+              <textarea
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                placeholder="A peaceful mountain landscape during sunset, oil painting style..."
+                className="input-3d"
+                style={{ width: '100%', minHeight: '150px', resize: 'none' }}
+                disabled={isLoading}
+              />
+            </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs font-bold text-muted cursor-default">
-                      <Camera size={14}/> Cinematic
-                   </div>
-                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs font-bold text-muted cursor-default">
-                      <Layout size={14}/> 16:9
-                   </div>
-                </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+               <div className="button-3d" style={{ fontSize: '0.8rem', padding: '0.6rem', boxShadow: 'var(--shadow-inner)' }}>
+                  <Camera size={14} style={{ marginRight: '6px' }}/> Portrait
+               </div>
+               <div className="button-3d" style={{ fontSize: '0.8rem', padding: '0.6rem', boxShadow: 'var(--shadow-inner)' }}>
+                  <Layout size={14} style={{ marginRight: '6px' }}/> 1:1 Square
+               </div>
+            </div>
 
-                <button
-                  type="submit"
-                  disabled={isLoading || !prompt.trim()}
-                  className="w-full py-4 bg-white text-black font-bold rounded-2xl hover:scale-[1.02] transition-transform flex items-center justify-center gap-3 disabled:opacity-20"
-                >
-                  {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Zap size={20} />}
-                  <span>{isLoading ? 'Synthesizing...' : 'Generate Art'}</span>
-                </button>
-              </form>
-           </div>
+            <button
+              type="submit"
+              disabled={isLoading || !prompt.trim()}
+              className="button-3d primary"
+              style={{ width: '100%', padding: '1.25rem', marginTop: '1rem' }}
+            >
+              {isLoading ? <Loader2 className="animate-spin" size={20} /> : <Zap size={20} />}
+              <span style={{ fontWeight: 700 }}>{isLoading ? 'Creating Magic...' : 'Generate Image'}</span>
+            </button>
+          </form>
         </div>
 
-        {/* Viewport */}
-        <div className="md:col-span-3 min-h-[500px] flex items-center justify-center">
+        {/* Output area */}
+        <div className="flex items-center justify-center">
           <AnimatePresence mode="wait">
             {!isLoading && !result && !error && (
               <motion.div 
                 initial={{ opacity: 0 }} 
-                animate={{ opacity: 1 }} 
-                exit={{ opacity: 0 }}
-                className="text-center space-y-6 opacity-20"
+                animate={{ opacity: 0.3 }} 
+                className="text-center"
               >
-                 <div className="w-24 h-24 border-2 border-dashed border-white rounded-full flex items-center justify-center mx-auto">
+                 <div className="button-3d" style={{ width: '100px', height: '100px', borderRadius: '50%', margin: '0 auto 1.5rem auto', boxShadow: 'var(--shadow-inner)' }}>
                     <ImageIcon size={40} />
                  </div>
-                 <p className="font-bold uppercase tracking-widest text-sm">Waiting for prompt input</p>
+                 <p style={{ fontWeight: 700 }}>Waiting for inspiration...</p>
               </motion.div>
             )}
 
             {isLoading && (
               <motion.div
                 key="loading"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                className="w-full aspect-square md:aspect-auto md:h-full premium-card rounded-3xl flex flex-col items-center justify-center p-12 text-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="card-3d"
+                style={{ width: '100%', aspectRatio: '1', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyCenter: 'center', textAlign: 'center' }}
               >
-                <div className="relative mb-8">
-                  <div className="w-24 h-24 border-4 border-white/5 border-t-accent-purple rounded-full animate-spin" />
-                  <Sparkles className="absolute inset-0 m-auto text-accent-purple animate-pulse" size={32} />
+                <div style={{ position: 'relative', marginBottom: '1.5rem' }}>
+                   <div style={{ width: '80px', height: '80px', border: '5px solid #cbd5e0', borderTopColor: 'var(--primary-accent)', borderRadius: '50%' }} className="animate-spin" />
+                   <Sparkles className="primary animate-pulse" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} size={30} />
                 </div>
-                <h3 className="text-3xl font-black gradient-accent mb-2">Neural Rendering</h3>
-                <p className="text-muted font-medium italic">Simulating millions of artistic possibilities...</p>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary-accent)' }}>Generating Artwork</h3>
+                <p style={{ color: 'var(--text-muted)' }}>Using AI to bring your ideas to life...</p>
               </motion.div>
             )}
 
             {error && (
-              <motion.div
-                key="error"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="premium-card p-10 rounded-3xl text-center space-y-4 border-red-500/20"
-              >
-                <AlertCircle className="text-red-500 mx-auto" size={48} />
-                <h3 className="text-2xl font-bold">Generation Failure</h3>
-                <p className="text-muted">{error}</p>
-                <button onClick={() => setError(null)} className="px-6 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-bold">Dismiss</button>
-              </motion.div>
+              <div className="card-3d" style={{ padding: '3rem', textAlign: 'center' }}>
+                <AlertCircle style={{ color: '#e53e3e', marginBottom: '1.5rem' }} size={48} />
+                <h3 style={{ fontWeight: 800 }}>Something went wrong</h3>
+                <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>{error}</p>
+                <button onClick={() => setError(null)} className="button-3d">Try Again</button>
+              </div>
             )}
 
             {result && (
               <motion.div
                 key="result"
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
-                className="w-full h-full space-y-6"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
               >
-                <div className="relative group rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                <div className="card-3d" style={{ padding: '1rem', overflow: 'hidden' }}>
                   <img
                     src={result.url}
                     alt={result.prompt}
-                    className="w-full h-full object-cover transition-transform duration-[3s] group-hover:scale-105"
+                    style={{ width: '100%', borderRadius: '12px', display: 'block' }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <p className="text-sm font-medium italic text-white/70 line-clamp-2">"{result.prompt}"</p>
-                  </div>
                 </div>
 
-                <div className="flex gap-4">
+                <div style={{ display: 'flex', gap: '1rem' }}>
                   <button
                     onClick={handleCopy}
-                    className="flex-1 py-4 bg-white/5 border border-white/10 rounded-2xl font-bold hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+                    className="button-3d"
+                    style={{ flex: 1 }}
                   >
-                    <Copy size={18} /> URL
+                    <Copy size={18} /> Copy Link
                   </button>
                   <a
                     href={result.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-4 bg-white text-black rounded-2xl font-bold hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+                    className="button-3d primary"
+                    style={{ flex: 1, textDecoration: 'none' }}
                   >
-                    <Download size={18} /> HD Export
+                    <Download size={18} /> Download
                   </a>
                 </div>
               </motion.div>
@@ -183,3 +175,4 @@ const ImageGenerator = () => {
 };
 
 export default ImageGenerator;
+

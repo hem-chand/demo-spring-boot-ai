@@ -1,27 +1,41 @@
 @echo off
-echo.
-echo [1/4] Increasing Git HTTP buffer for large transfers...
-git config --global http.postBuffer 524288000
+setlocal
+
+echo [1/6] Configuring Git credentials...
+git config user.email "phemchand987@gmail.com"
+git config user.name "hem-chand"
 
 echo.
-echo [2/4] Refreshing Git index to ensure .gitignore is applied...
-:: This removes everything from the index and re-adds it, 
-:: forcing Git to respect the .gitignore for any files that were accidentally staged.
+echo [2/6] Initializing Git if needed...
+if not exist .git (
+    git init
+    git branch -M main
+)
+
+echo.
+echo [3/6] Setting remote origin...
+git remote remove origin >nul 2>&1
+git remote add origin https://github.com/hem-chand/demo-spring-boot-ai.git
+
+echo.
+echo [4/6] Staging files...
+:: Clear cache to ensure .gitignore is respected if files were previously tracked
 git rm -r --cached . >nul 2>&1
 git add .
 
 echo.
-echo [3/4] Updating commit message...
-git commit -m "Initial commit: Professional DemoSpringAI showcase (optimized)" --amend --no-edit >nul 2>&1 || git commit -m "Initial commit: Professional DemoSpringAI showcase (optimized)"
+echo [5/6] Committing changes...
+git commit -m "Update DemoSpringAI with premium 3D UI and performance optimizations"
 
 echo.
-echo [4/4] Pushing to GitHub (this may take a moment)...
+echo [6/6] Pushing to GitHub...
 git push -u origin main --force
 
 echo.
 if %errorlevel% equ 0 (
-    echo [SUCCESS] Your project is now on GitHub!
+    echo [SUCCESS] Your project has been pushed to: https://github.com/hem-chand/demo-spring-boot-ai.git
 ) else (
-    echo [ERROR] Push failed again. Please check your internet connection or GitHub repository permissions.
+    echo [ERROR] Push failed. Please verify your internet connection and GitHub permissions.
 )
+
 pause

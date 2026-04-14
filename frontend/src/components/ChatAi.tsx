@@ -14,7 +14,7 @@ const ChatAi = () => {
     {
       id: '1',
       role: 'assistant',
-      content: "Welcome to the Neural Interface. I'm connected to the SpringAI core. How can I assist you today?",
+      content: "Hello! I'm your AI assistant. How can I help you today?",
       timestamp: new Date(),
     },
   ]);
@@ -71,7 +71,7 @@ const ChatAi = () => {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: "Operational failure. Unable to retrieve core response. Connection lost.",
+        content: "I'm having trouble connecting right now. Please try again in a moment.",
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -81,96 +81,69 @@ const ChatAi = () => {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col h-[700px] bg-glass rounded-3xl overflow-hidden shadow-2xl border border-white/5">
-      {/* Dynamic Header */}
-      <div className="px-8 py-6 border-b border-white/5 bg-white/5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="relative">
-            <div className="w-4 h-4 rounded-full bg-accent-blue animate-pulse blur-[4px] absolute inset-0" />
-            <div className="w-4 h-4 rounded-full bg-accent-blue" />
+    <div className="card-3d" style={{ maxWidth: '900px', margin: '0 auto', height: '700px', display: 'flex', flexDirection: 'column', padding: '1.5rem' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'between', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div className="button-3d" style={{ width: '45px', height: '45px', borderRadius: '12px', color: 'var(--primary-accent)' }}>
+            <Bot size={24} />
           </div>
           <div>
-            <h2 className="font-bold text-xl tracking-tight">Neural Chat</h2>
-            <p className="text-[10px] text-muted font-bold uppercase tracking-widest leading-none">SpringAI Core v2.4.0</p>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700 }}>AI Assistant</h2>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Always here to help</p>
           </div>
-        </div>
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-          <Command size={14} className="text-muted" />
-          <span className="text-[10px] text-muted font-bold">Latency: 24ms</span>
         </div>
       </div>
 
-      {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-8 space-y-8 custom-scrollbar">
+      {/* Messages */}
+      <div className="messages-list" style={{ padding: '1.5rem', background: 'transparent' }}>
         <AnimatePresence initial={false}>
           {messages.map((message) => (
             <motion.div
               key={message.id}
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.98, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`message ${message.role === 'user' ? 'user' : 'ai'}`}
             >
-              <div className={`flex gap-4 max-w-[80%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg ${
-                  message.role === 'user' ? 'bg-white text-black' : 'bg-accent-blue/20 text-accent-blue border border-accent-blue/30'
-                }`}>
-                  {message.role === 'user' ? <User size={20} /> : <Bot size={20} />}
-                </div>
-                <div className="space-y-2">
-                   <div className={`p-5 rounded-2xl ${
-                     message.role === 'user' 
-                       ? 'bg-white text-black font-medium' 
-                       : 'bg-white/5 border border-white/10 text-white'
-                   }`}>
-                     <p className="text-[15px] leading-relaxed whitespace-pre-wrap">{message.content}</p>
-                   </div>
-                   <p className={`text-[10px] font-bold text-muted/50 uppercase tracking-widest ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
-                     {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                   </p>
-                </div>
-              </div>
+              <p style={{ fontSize: '1rem', lineHeight: '1.6' }}>{message.content}</p>
+              <p style={{ fontSize: '0.65rem', marginTop: '0.5rem', opacity: 0.7, textAlign: message.role === 'user' ? 'right' : 'left' }}>
+                {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </p>
             </motion.div>
           ))}
         </AnimatePresence>
-        
         {isLoading && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
-            <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10">
-              <Loader2 size={18} className="animate-spin text-accent-blue" />
-              <span className="text-xs font-bold text-muted uppercase tracking-widest">Processing request...</span>
-            </div>
-          </motion.div>
+          <div className="message ai" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Loader2 size={16} className="animate-spin primary" />
+            <span style={{ fontSize: '0.9rem', fontStyle: 'italic' }}>AI is thinking...</span>
+          </div>
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input Area */}
-      <div className="p-8 border-t border-white/5 bg-secondary/30 backdrop-blur-xl">
-        <form onSubmit={handleSend} className="relative max-w-3xl mx-auto group">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Type a message or use commands..."
-            disabled={isLoading}
-            className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 pr-16 focus:outline-none focus:border-white/30 transition-all font-medium placeholder:text-muted/30"
-          />
-          <button
-            type="submit"
-            disabled={isLoading || !input.trim()}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-white text-black hover:bg-accent-blue hover:text-white rounded-xl shadow-xl transition-all disabled:opacity-20 active:scale-90"
-          >
-            {isLoading ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} />}
-          </button>
-        </form>
-        <div className="mt-4 flex justify-center gap-6 opacity-20 pointer-events-none">
-           <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white"><Sparkles size={12}/> GPT-4 Engine</div>
-           <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white"><Command size={12}/> Secure Link</div>
-        </div>
-      </div>
+      {/* Input */}
+      <form onSubmit={handleSend} style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask me anything..."
+          disabled={isLoading}
+          className="input-3d"
+          style={{ flex: 1, padding: '1rem 1.5rem' }}
+        />
+        <button
+          type="submit"
+          disabled={isLoading || !input.trim()}
+          className="button-3d primary"
+          style={{ width: '55px', height: '55px', borderRadius: '15px' }}
+        >
+          {isLoading ? <Loader2 size={24} className="animate-spin" /> : <Send size={24} />}
+        </button>
+      </form>
     </div>
   );
 };
 
 export default ChatAi;
+
